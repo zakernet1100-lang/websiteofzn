@@ -57,6 +57,7 @@ nav a{padding:10px 14px;border-radius:8px;font-size:1.05rem}
 <a href="#coverage" data-en="Coverage Area">কভারেজ এরিয়া</a>
 <a href="#about" data-en="About Us">আমাদের সম্পর্কে</a>
 <a href="#contact" data-en="Contact Us">যোগাযোগ</a>
+<a href="portal.html" data-en="Client Login">ক্লায়েন্ট লগইন</a>
 </nav>
 </div></header>
 <p id="note" class="w" role="status" style="color:var(--red);font-weight:600"></p>
@@ -225,9 +226,10 @@ $('menu').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>$('rt').value=a.dataset.pick));
 document.querySelectorAll('[data-pkg]').forEach(a=>a.addEventListener('click',()=>{$('rk').value=a.dataset.pkg;$('rt').value='হোম'}));
-const covered=['মামুদপুর','রঘুনাথপুর','গিরিধারা','শান্তিধারা','তুষারধারা'];
-$('union').onchange=()=>{const v=$('village');v.length=1;if($('union').value==='কুতুবপুর')covered.forEach(n=>v.add(new Option(n)));if($('union').value)v.add(new Option('অন্য গ্রাম','other'));$('result').textContent=''};
-$('cov').onsubmit=e=>{e.preventDefault();const ok=$('union').value==='কুতুবপুর'&&covered.includes($('village').value);
+let areas=['মামুদপুর','রঘুনাথপুর','গিরিধারা','শান্তিধারা','তুষারধারা'].map(v=>({union_name:'কুতুবপুর',village:v}));
+fetch('https://bldeowwbizncznxbtksv.supabase.co/rest/v1/coverage?select=union_name,village',{headers:{apikey:'sb_publishable_81Q4SrRtbxtHOiNyk-C_VA_8lxhsnxP'}}).then(r=>r.ok?r.json():null).then(d=>{if(d)areas=d}).catch(()=>{});
+$('union').onchange=()=>{const v=$('village');v.length=1;areas.filter(a=>a.union_name===$('union').value).forEach(a=>v.add(new Option(a.village)));if($('union').value)v.add(new Option('অন্য গ্রাম','other'));$('result').textContent=''};
+$('cov').onsubmit=e=>{e.preventDefault();const ok=areas.some(a=>a.union_name===$('union').value&&a.village===$('village').value);
 $('result').style.color=ok?'var(--green)':'var(--red)';
 $('result').textContent=en?(ok?'Zaker Net is available in your area.':'Zaker Net is not available in your area.'):(ok?'জাকের নেট বর্তমানে আপনার এলাকায় পাওয়া যাচ্ছে':'জাকের নেট বর্তমানে আপনার এলাকায় পাওয়া যাচ্ছে না')};
 $('loc').onclick=()=>{const fail=()=>$('result').textContent=en?'Location is unavailable here. Type it in.':'এখানে অবস্থান পাওয়া যাচ্ছে না। হাতে লিখে দিন।';

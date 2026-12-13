@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Superadmin — জাকের নেট</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<header class="bar"><a href="index.html"><img src="logo.png" alt="Zaker Net"></a><span><span class="chip">Superadmin</span> <button class="link" type="button" id="logout" hidden>লগআউট</button></span></header>
+<nav class="tabs" id="tabs" hidden></nav>
+<main>
+<section class="view narrow" id="login"><h1>অ্যাডমিন লগইন</h1>
+<form class="card" id="loginForm"><label>মোবাইল নম্বর<input name="phone" type="tel" inputmode="numeric" required pattern="01[0-9]{9}" placeholder="01XXXXXXXXX" autocomplete="username"></label><label>পাসওয়ার্ড<input name="password" type="password" required autocomplete="current-password"></label><button class="main">লগইন করুন</button></form></section>
+<section class="view narrow" id="mfa" hidden><h1>দুই ধাপের যাচাই</h1><form class="card" id="mfaForm"><label>Authenticator অ্যাপের ৬ সংখ্যার কোড<input name="code" inputmode="numeric" pattern="[0-9]{6}" required autocomplete="one-time-code"></label><button class="main">যাচাই করুন</button></form></section>
+<section class="view wide" id="app" hidden></section>
+<p class="msg" id="msg" role="alert"></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="common.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

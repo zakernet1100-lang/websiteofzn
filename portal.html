@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ক্লায়েন্ট পোর্টাল — জাকের নেট</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<header class="bar"><a href="index.html"><img src="logo.png" alt="Zaker Net"></a><span class="chip">ক্লায়েন্ট পোর্টাল</span></header>
+<nav class="tabs" id="tabs" hidden></nav>
+<main class="narrow">
+<div id="notices" style="display:grid;gap:10px"></div>
+<section class="view" id="login"><div><h1>স্বাগতম</h1><p class="mute">আপনার অ্যাকাউন্টে সাইন ইন করুন</p></div>
+<form class="card" id="loginForm"><label>মোবাইল নম্বর<input name="phone" type="tel" inputmode="numeric" required pattern="01[0-9]{9}" placeholder="01XXXXXXXXX" autocomplete="username"></label><label>পাসওয়ার্ড<input name="password" type="password" required autocomplete="current-password"></label><button class="main">লগইন করুন</button></form>
+<p class="mute">নতুন গ্রাহক? <button class="link" type="button" data-go="signup">সাইন আপ করুন</button></p>
+<p class="mute">পাসওয়ার্ড ভুলে গেলে হটলাইনে ফোন করুন: <a href="tel:01999910214">01999910214</a></p></section>
+<section class="view" id="signup" hidden><div class="prog"><i class="on"></i><i></i></div><div><h1>সাইন আপ</h1><p class="mute">ধাপ ১/২ · নতুন অ্যাকাউন্ট খুলুন</p></div>
+<form class="card" id="signupForm"><label>আপনার নাম<input name="name" required minlength="2" maxlength="80" autocomplete="name"></label><label>মোবাইল নম্বর<input name="phone" type="tel" inputmode="numeric" required pattern="01[0-9]{9}" placeholder="01XXXXXXXXX" autocomplete="username"></label><label>পাসওয়ার্ড<input name="password" type="password" required minlength="8" maxlength="72" placeholder="কমপক্ষে ৮ অক্ষর" autocomplete="new-password"></label><label>পাসওয়ার্ড আবার দিন<input name="again" type="password" required autocomplete="new-password"></label><button class="main">অ্যাকাউন্ট খুলুন</button></form>
+<p class="mute">অ্যাকাউন্ট আছে? <button class="link" type="button" data-go="login">সাইন ইন</button></p></section>
+<section class="view" id="request" hidden><div class="prog"><i class="on"></i><i class="on"></i></div><div><h1>নতুন সংযোগের আবেদন</h1><p class="mute">ধাপ ২/২ · তথ্য দিন, আমরা ফোন করব</p></div>
+<form class="card" id="requestForm"><label>সংযোগের ধরন<select name="conn_type"><option>হোম</option><option>কর্পোরেট</option><option>এন্টারপ্রাইজ</option></select></label><label>প্যাকেজ<select name="package" id="pkg"><option value="">পরে ঠিক করব</option></select></label><label>ইউনিয়ন<select name="union_name" required><option value="">বেছে নিন</option><option>ফতুল্লা</option><option>কুতুবপুর</option><option>কাশীপুর</option><option>এনায়েতনগর</option><option>বক্তাবলী</option></select></label><label>পুরো ঠিকানা<input name="address" required minlength="3" maxlength="400" placeholder="বাড়ি, রাস্তা, গ্রাম"></label><label>বিকল্প নম্বর (ঐচ্ছিক)<input name="alt_phone" type="tel" pattern="01[0-9]{9}" placeholder="01XXXXXXXXX"></label><button class="main">আবেদন জমা দিন</button></form></section>
+<section class="view" id="status" hidden><div><h1>আপনার আবেদন</h1><p class="mute">অগ্রগতি এখানে দেখতে পাবেন</p></div>
+<div class="card"><h2 id="sumTitle"></h2><p class="mute" id="sumText"></p><span class="badge" id="sumBadge"></span></div>
+<div class="card" id="stepCard"><ol class="steps" id="steps"></ol></div>
+<button class="main" type="button" id="again" hidden>নতুন আবেদন করুন</button>
+<button class="link" type="button" id="refresh">অবস্থা আবার দেখুন</button></section>
+<section class="view" id="app" hidden></section>
+<p class="msg" id="msg" role="alert"></p>
+<button class="link" type="button" id="logout" hidden>লগআউট</button>
+<p class="mute" style="text-align:center">হটলাইন <a href="tel:01999910214">01999910214</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="common.js"></script>
+<script src="portal.js"></script>
+</body>
+</html>
