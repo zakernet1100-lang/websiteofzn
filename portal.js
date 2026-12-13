@@ -7,7 +7,7 @@ async function home(){
   const {data:{session}}=await db.auth.getSession();
   $('logout').hidden=!session;
   tabBar($('tabs'),[],'',()=>{});
-  if(!session){$('notices').replaceChildren();return show('login')}
+  if(!session){$('notices').replaceChildren();return show(location.hash==='#signup'?'signup':'login')}
   try{
     const uid=session.user.id;
     me=await get(db.from('customer').select('*').eq('user_id',uid).maybeSingle());
