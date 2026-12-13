@@ -33,6 +33,14 @@ header .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding-to
 nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;max-width:100%}
 nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:5px 11px;border-radius:20px;font-weight:600;font-size:.95rem}
 nav a[aria-current]{background:var(--green);color:#fff}
+#burger{display:none;margin-left:auto;width:44px;height:44px;padding:10px;background:none;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:var(--ink)}
+#burger svg{display:block;width:100%;height:100%}
+@media (max-width:760px){
+#burger{display:block}
+nav{display:none;width:100%;margin:0;flex-direction:column;overflow:visible;max-height:calc(100dvh - 130px);overflow-y:auto}
+nav.open{display:flex}
+nav a{padding:10px 14px;border-radius:8px;font-size:1.05rem}
+}
 </style>
 <div class="top"><div class="w">
 <a href="tel:01999910214">📞 01999910214</a>
@@ -41,7 +49,8 @@ nav a[aria-current]{background:var(--green);color:#fff}
 </div></div>
 <header><div class="w">
 <a class="logo" href="#home" style="background:#fff;border-radius:8px;padding:2px 6px;line-height:0"><img src="logo.png" alt="Zaker Net" style="height:52px"></a>
-<nav>
+<button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+<nav id="menu">
 <a href="#home" data-en="Home">হোম</a>
 <a href="#ftp" data-en="FTP Server">FTP সার্ভার</a>
 <a href="#bill" data-en="Bill Pay">বিল পে</a>
@@ -210,6 +219,10 @@ pages.forEach(x=>x.hidden=x.dataset.page!==p);
 document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 $('note').textContent='';scrollTo(0,0)}
 addEventListener('hashchange',route);route();
+const menu=open=>{$('menu').classList.toggle('open',open);$('burger').setAttribute('aria-expanded',open)};
+$('burger').onclick=()=>menu(!$('menu').classList.contains('open'));
+$('menu').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>$('rt').value=a.dataset.pick));
 document.querySelectorAll('[data-pkg]').forEach(a=>a.addEventListener('click',()=>{$('rk').value=a.dataset.pkg;$('rt').value='হোম'}));
 const covered=['মামুদপুর','রঘুনাথপুর','গিরিধারা','শান্তিধারা','তুষারধারা'];
