@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>জাকের নেট</title>
+<meta name="claude:search" content="জাকের নেট ব্রডব্যান্ড ওয়েবসাইট, বাংলা ও ইংরেজিতে। গ্রাহক বিল দেওয়া, কভারেজ যাচাই, FTP সার্ভার ও নতুন সংযোগের অনুরোধ করতে পারেন। ISP broadband website.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f8f6;--card:#fff;--ink:#10231b;--mute:#53675d;--line:#dbe5df;--green:#0a7d45;--red:#d6262f;--night:#072a1d;--disp:'Baloo Da 2',sans-serif;--body:'Hind Siliguri',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--body)}
+h1,h2,h3{font-family:var(--disp);line-height:1.25;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:1.65rem}h3{font-size:1.15rem}
+a{color:var(--green)}
+.w{max-width:1040px;margin:0 auto;padding:0 16px}
+:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--night);color:#d9efe4;font-size:.85rem}
+.top .w{display:flex;gap:12px;align-items:center;min-height:38px}
+.top a{color:#fff;text-decoration:none;font-weight:600}
+.top button{font:600 .8rem var(--body);border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
+#lang{margin-left:auto;background:#fff;color:var(--night)}
+#tariff{background:var(--red);color:#fff}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding-top:8px;padding-bottom:8px}
+.logo{font:800 1.6rem var(--disp);color:var(--green);text-decoration:none}
+.logo b{color:var(--red)}
+nav{margin-left:auto;display:flex;gap:4px;overflow-x:auto;max-width:100%}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:5px 11px;border-radius:20px;font-weight:600;font-size:.95rem}
+nav a[aria-current]{background:var(--green);color:#fff}
+</style>
+<div class="top"><div class="w">
+<a href="tel:01999910214">📞 01999910214</a>
+<button id="lang">English</button>
+<button id="tariff">BTRC Tariff</button>
+</div></div>
+<header><div class="w">
+<a class="logo" href="#home" style="background:#fff;border-radius:8px;padding:2px 6px;line-height:0"><img src="logo.png" alt="Zaker Net" style="height:52px"></a>
+<nav>
+<a href="#home" data-en="Home">হোম</a>
+<a href="#ftp" data-en="FTP Server">FTP সার্ভার</a>
+<a href="#bill" data-en="Bill Pay">বিল পে</a>
+<a href="#coverage" data-en="Coverage Area">কভারেজ এরিয়া</a>
+<a href="#about" data-en="About Us">আমাদের সম্পর্কে</a>
+<a href="#contact" data-en="Contact Us">যোগাযোগ</a>
+</nav>
+</div></header>
+<p id="note" class="w" role="status" style="color:var(--red);font-weight:600"></p>
+
+<main>
+<section data-page="home">
+<style>
+.hero{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .w{position:relative;padding-top:52px;padding-bottom:56px}
+.hero h1{font-size:clamp(2rem,7vw,3.4rem);max-width:15em}
+.hero p{max-width:34em;color:#c6e3d5}
+.btn{display:inline-block;background:var(--green);color:#fff;border:0;border-radius:8px;padding:11px 20px;font:600 1rem var(--body);text-decoration:none;cursor:pointer;margin:6px 8px 0 0}
+.btn.red{background:var(--red)}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:-24px;position:relative}
+.quick a{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink);font-weight:600;transition:transform .2s}
+.quick a:hover{transform:translateY(-3px);border-color:var(--green)}
+.quick small{display:block;color:var(--mute);font-weight:400}
+.sec{padding-top:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.plan{border-top:5px solid var(--green)}
+.plan .p{font:800 1.5rem var(--disp);color:var(--green)}
+.steps{padding-left:1.3em;margin:0}.steps li{margin-bottom:8px}
+</style>
+<div class="hero"><canvas id="fiber" aria-hidden="true"></canvas><div class="w">
+<div style="font:700 1.3rem var(--disp);color:#4fe39a" data-en="We are here, by your side....">আমরা আছি, আপনার পাশে....</div>
+<h1 data-en="Fiber internet for your home and business">আপনার ঘর ও ব্যবসার জন্য ফাইবার ইন্টারনেট</h1>
+<p data-en="Zaker Net, Fatullah, Narayanganj. 24/7 hotline support, BDIX FTP server and Live TV.">জাকের নেট, ফতুল্লা, নারায়ণগঞ্জ। ২৪/৭ হটলাইন সাপোর্ট, BDIX FTP সার্ভার ও লাইভ টিভি।</p>
+<a class="btn red" href="#contact" data-en="Get a new connection">নতুন সংযোগ নিন</a>
+<a class="btn" href="#coverage" data-en="Check coverage">কভারেজ যাচাই করুন</a>
+</div></div>
+<div class="w">
+<div class="quick">
+<a href="#bill"><span data-en="Pay bill">বিল দিন</span><small data-en="Portal, bKash, Nagad">পোর্টাল, বিকাশ, নগদ</small></a>
+<a href="https://fast.com/" target="_blank" rel="noopener"><span data-en="Speed test">স্পিড টেস্ট</span><small>fast.com</small></a>
+<a href="https://cdn.flixhub.net/" target="_blank" rel="noopener"><span data-en="BDIX FTP">BDIX FTP</span><small data-en="Movies and files">মুভি ও ফাইল</small></a>
+<a href="http://172.20.5.50/" target="_blank" rel="noopener"><span data-en="Live TV">লাইভ টিভি</span><small data-en="Zaker Net users only">শুধু জাকের নেট গ্রাহক</small></a>
+</div>
+<div class="sec"><h2 data-en="Home packages">হোম প্যাকেজ</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"><div class="box plan"><h3>ZakerNet Lite</h3><div class="p">১০ Mbps</div><p data-en="525 Tk">৫২৫ টাকা</p><a class="btn" href="#contact" data-pkg="ZakerNet Lite" data-en="Get this">সংযোগ চাই</a></div><div class="box plan"><h3>ZakerNet Basic</h3><div class="p">২০ Mbps</div><p data-en="550 Tk">৫৫০ টাকা</p><a class="btn" href="#contact" data-pkg="ZakerNet Basic" data-en="Get this">সংযোগ চাই</a></div><div class="box plan"><h3>ZakerNet Family</h3><div class="p">৩০ Mbps</div><p data-en="600 Tk">৬০০ টাকা</p><a class="btn" href="#contact" data-pkg="ZakerNet Family" data-en="Get this">সংযোগ চাই</a></div><div class="box plan"><h3>ZakerNet Stream</h3><div class="p">৪০ Mbps</div><p data-en="630 Tk">৬৩০ টাকা</p><a class="btn" href="#contact" data-pkg="ZakerNet Stream" data-en="Get this">সংযোগ চাই</a></div><div class="box plan"><h3>ZakerNet Gamer</h3><div class="p">৪৫ Mbps</div><p data-en="735 Tk">৭৩৫ টাকা</p><a class="btn" href="#contact" data-pkg="ZakerNet Gamer" data-en="Get this">সংযোগ চাই</a></div><div class="box plan"><h3>ZakerNet Turbo</h3><div class="p">৫০ Mbps</div><p data-en="840 Tk">৮৪০ টাকা</p><a class="btn" href="#contact" data-pkg="ZakerNet Turbo" data-en="Get this">সংযোগ চাই</a></div><div class="box plan"><h3>ZakerNet Ultra</h3><div class="p">৬০ Mbps</div><p data-en="945 Tk">৯৪৫ টাকা</p><a class="btn" href="#contact" data-pkg="ZakerNet Ultra" data-en="Get this">সংযোগ চাই</a></div><div class="box plan"><h3>ZakerNet Max</h3><div class="p">১০০ Mbps</div><p data-en="1050 Tk">১০৫০ টাকা</p><a class="btn" href="#contact" data-pkg="ZakerNet Max" data-en="Get this">সংযোগ চাই</a></div></div></div>
+<div class="sec">
+<h2 data-en="Which connection do you need?">আপনার কোন সংযোগ দরকার?</h2>
+<div class="grid">
+<div class="box plan"><h3 data-en="Home">হোম</h3><p data-en="For study, video, gaming and family use.">পড়াশোনা, ভিডিও, গেমিং ও পরিবারের ব্যবহারের জন্য।</p><div class="p" data-en="From 525 Tk">৫২৫ টাকা থেকে</div><a class="btn" href="#contact" data-pick="হোম">হোম সংযোগ চাই</a></div>
+<div class="box plan"><h3 data-en="Corporate">কর্পোরেট</h3><p data-en="For offices, shops and institutions.">অফিস, দোকান ও প্রতিষ্ঠানের জন্য।</p><div class="p" data-en="Price on request">মূল্য জেনে নিন</div><a class="btn" href="#contact" data-pick="কর্পোরেট">কর্পোরেট সংযোগ চাই</a></div>
+<div class="box plan"><h3 data-en="Enterprise">এন্টারপ্রাইজ</h3><p data-en="For companies with larger or multi-site needs.">বড় বা একাধিক শাখার কোম্পানির জন্য।</p><div class="p" data-en="Custom quote">আলাদা কোটেশন</div><a class="btn" href="#contact" data-pick="এন্টারপ্রাইজ">কোটেশন চাই</a></div>
+</div>
+</div>
+<div class="sec">
+<h2 data-en="How to get connected">যেভাবে সংযোগ পাবেন</h2>
+<ol class="steps box" style="padding-left:2.4em">
+<li data-en="Check that your area is covered.">আপনার এলাকায় সেবা আছে কি না যাচাই করুন।</li>
+<li data-en="Send your name, phone and address.">নাম, ফোন ও ঠিকানা পাঠান।</li>
+<li data-en="Our team calls you and sets up the line.">আমাদের টিম ফোন করে সংযোগ দিয়ে যাবে।</li>
+</ol>
+</div>
+</div>
+</section>
+
+<section data-page="ftp" class="w sec" hidden>
+<h2 data-en="FTP Server and Live TV">FTP সার্ভার ও লাইভ টিভি</h2>
+<div class="grid">
+<div class="box"><h3>BDIX FTP</h3><a class="btn" href="https://cdn.flixhub.net/" target="_blank" rel="noopener" data-en="Open FTP server">FTP সার্ভার খুলুন</a></div>
+<div class="box"><h3 data-en="Live TV">লাইভ টিভি</h3><p data-en="Works only on the Zaker Net network.">শুধু জাকের নেট সংযোগে চলবে।</p><a class="btn" href="http://172.20.5.50/" target="_blank" rel="noopener" data-en="Watch Live TV">লাইভ টিভি দেখুন</a></div>
+</div>
+</section>
+
+<section data-page="bill" class="w sec" hidden>
+<h2 data-en="Bill Pay">বিল পরিশোধ</h2>
+<div class="grid">
+<div class="box"><h3 data-en="Client portal">ক্লায়েন্ট পোর্টাল</h3><p data-en="Log in to see and pay your bill.">লগইন করে বিল দেখুন ও পরিশোধ করুন।</p><a class="btn" href="https://zn.web.asthatec.net/index?way=logout" target="_blank" rel="noopener" data-en="Open portal">পোর্টালে যান</a></div>
+<div class="box"><h3 data-en="bKash / Nagad">বিকাশ / নগদ</h3><p data-en="Call the hotline for the correct merchant or personal number before sending money.">টাকা পাঠানোর আগে হটলাইনে ফোন করে সঠিক মার্চেন্ট বা পার্সোনাল নম্বর জেনে নিন।</p><a class="btn red" href="tel:01999910214">01999910214</a></div>
+</div>
+</section>
+
+<section data-page="coverage" class="w sec" hidden>
+<style>
+form{display:grid;gap:10px;max-width:520px}
+label{font-weight:600;display:grid;gap:4px}
+input,select,textarea{font:1rem var(--body);padding:10px;border:1px solid var(--line);border-radius:8px;width:100%;background:#fff;color:var(--ink)}
+#result{font-weight:600;font-size:1.1rem}
+</style>
+<h2 data-en="Coverage Area">কভারেজ এরিয়া</h2>
+<form id="cov" class="box">
+<label><span data-en="Division">বিভাগ</span><input id="div" value="ঢাকা" readonly></label>
+<label><span data-en="District">জেলা</span><input id="dist" value="নারায়ণগঞ্জ" readonly></label>
+<label><span data-en="Thana">থানা</span><input id="thana" value="ফতুল্লা" readonly></label>
+<label><span data-en="Union">ইউনিয়ন</span><select id="union" required><option value="">—</option><option>ফতুল্লা</option><option>কুতুবপুর</option><option>কাশীপুর</option><option>এনায়েতনগর</option><option>বক্তাবলী</option></select></label>
+<label><span data-en="Village">গ্রাম</span><select id="village"><option value="">—</option></select></label>
+<label><span data-en="Village or road name">গ্রাম বা রাস্তার নাম</span><input id="vtext"></label>
+<label><span data-en="Latitude, longitude">অক্ষাংশ, দ্রাঘিমাংশ</span><input id="geo"></label>
+<button type="button" class="btn" id="loc" data-en="My Location">আমার অবস্থান</button>
+<button class="btn red" data-en="Check">যাচাই করুন</button>
+<div id="result" role="status"></div>
+</form>
+</section>
+
+<section data-page="about" class="w sec" hidden>
+<h2 data-en="About Us">আমাদের সম্পর্কে</h2>
+<div class="box">
+<p data-en="Zaker Net is an internet service provider in Fatullah, Narayanganj, serving home, corporate and enterprise users.">জাকের নেট ফতুল্লা, নারায়ণগঞ্জের একটি ইন্টারনেট সেবা প্রতিষ্ঠান। হোম, কর্পোরেট ও এন্টারপ্রাইজ গ্রাহকদের আমরা সেবা দিই।</p>
+<p data-en="BTRC licence approved.">BTRC লাইসেন্স অনুমোদিত।</p>
+</div>
+</section>
+
+<section data-page="contact" class="w sec" hidden>
+<h2 data-en="New connection and contact">নতুন সংযোগ ও যোগাযোগ</h2>
+<div class="grid">
+<form id="req" class="box">
+<label><span data-en="Your name">আপনার নাম</span><input id="rn" required></label>
+<label><span data-en="Mobile number">মোবাইল নম্বর</span><input id="rp" type="tel" required pattern="01[0-9]{9}" placeholder="01XXXXXXXXX"></label>
+<label><span data-en="Connection type">সংযোগের ধরন</span><select id="rt"><option>হোম</option><option>কর্পোরেট</option><option>এন্টারপ্রাইজ</option></select></label>
+<label><span data-en="Package">প্যাকেজ</span><select id="rk"><option value="">—</option><option value="ZakerNet Lite">ZakerNet Lite, 10 Mbps</option><option value="ZakerNet Basic">ZakerNet Basic, 20 Mbps</option><option value="ZakerNet Family">ZakerNet Family, 30 Mbps</option><option value="ZakerNet Stream">ZakerNet Stream, 40 Mbps</option><option value="ZakerNet Gamer">ZakerNet Gamer, 45 Mbps</option><option value="ZakerNet Turbo">ZakerNet Turbo, 50 Mbps</option><option value="ZakerNet Ultra">ZakerNet Ultra, 60 Mbps</option><option value="ZakerNet Max">ZakerNet Max, 100 Mbps</option></select></label>
+<label><span data-en="Address">ঠিকানা</span><textarea id="ra" rows="3" required></textarea></label>
+<button class="btn red" data-en="Submit request">আবেদন জমা দিন</button>
+<div id="wa" role="status"></div>
+</form>
+<div class="box">
+<h3 data-en="24/7 hotline">২৪/৭ হটলাইন</h3>
+<p><a href="tel:01999910214">01999910214</a><br><a href="tel:01999910216">01999910216</a><br><a href="tel:01999910218">01999910218</a></p>
+<p><a href="mailto:zakernet1100@gmail.com">zakernet1100@gmail.com</a></p>
+<h3 data-en="Office hours">অফিস সময়</h3>
+<p data-en="Every day, 10 AM to 10 PM">প্রতিদিন সকাল ১০টা থেকে রাত ১০টা</p>
+<h3 data-en="Sub-office">শাখা অফিস</h3>
+<p data-en="Chowdhurypara, Mijmiji, Siddhirganj">চৌধুরীপাড়া, মিজমিজি, সিদ্ধিরগঞ্জ</p>
+</div>
+</div>
+</section>
+</main>
+
+<style>
+footer{background:var(--night);color:#c6e3d5;margin-top:52px;padding:32px 0 20px;font-size:.93rem}
+footer a{color:#fff}
+footer h3{color:#fff;font-size:1.05rem}
+footer .grid{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+footer ul{list-style:none;padding:0;margin:0}
+</style>
+<footer><div class="w">
+<div class="grid">
+<div><h3 data-en="Quick links">প্রয়োজনীয় লিংক</h3><ul><li><a href="#home" data-en="Home">হোম</a></li><li><a href="#coverage" data-en="Coverage">কভারেজ</a></li><li><a href="#about" data-en="About Us">আমাদের সম্পর্কে</a></li></ul></div>
+<div><h3 data-en="Support and services">সাপোর্ট ও সেবা</h3><ul><li><a href="#bill" data-en="Bill Pay">বিল পে</a></li><li><a href="https://wa.me/8801999910214" target="_blank" rel="noopener" data-en="Complaint on WhatsApp">হোয়াটসঅ্যাপে অভিযোগ</a></li><li><a href="https://fast.com/" target="_blank" rel="noopener" data-en="Speed test">স্পিড টেস্ট</a></li></ul></div>
+<div><h3 data-en="Head office">প্রধান কার্যালয়</h3><p data-en="Zaker Villa, Hazi Miyaz Uddin Square Road, Dhaka 1421. Plus Code: MFMP+H8 Narayanganj">জাকের ভিলা, মিয়াজ উদ্দিন স্কয়ার, মামুদপুর, ফতুল্লা, নারায়ণগঞ্জ। Plus Code: MFMP+H8</p></div>
+<div><h3 data-en="Social media">সোশ্যাল মিডিয়া</h3><ul><li><a href="https://www.facebook.com/zakernetwifi2023" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/@zakernet8955" target="_blank" rel="noopener">YouTube</a></li></ul><h3 style="margin-top:14px" data-en="Policies and legal">নীতি ও আইনি</h3><span data-en="BTRC License">BTRC লাইসেন্স</span></div>
+</div>
+<p style="margin-top:24px;font:700 1.15rem var(--disp);color:#fff" data-en="We are here, by your side....">আমরা আছি, আপনার পাশে....</p>
+<p>© ২০২৬ জাকের নেট</p>
+</div></footer>
+
+<script>
+const $=id=>document.getElementById(id);
+let en=false;
+const els=[...document.querySelectorAll('[data-en]')];
+els.forEach(e=>e.dataset.bn=e.textContent);
+$('lang').onclick=()=>{en=!en;els.forEach(e=>e.textContent=en?e.dataset.en:e.dataset.bn);$('lang').textContent=en?'বাংলা':'English';document.documentElement.lang=en?'en':'bn';
+document.querySelectorAll('[data-pick]').forEach(a=>a.textContent=en?'Request this':(a.dataset.pick==='এন্টারপ্রাইজ'?'কোটেশন চাই':a.dataset.pick+' সংযোগ চাই'))};
+$('tariff').onclick=()=>$('note').textContent=en?'The tariff chart PDF will be added soon.':'ট্যারিফ চার্টের PDF শিগগিরই যুক্ত হবে।';
+const pages=[...document.querySelectorAll('[data-page]')];
+function route(){const h=location.hash.slice(1),p=pages.some(x=>x.dataset.page===h)?h:'home';
+pages.forEach(x=>x.hidden=x.dataset.page!==p);
+document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+$('note').textContent='';scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+document.querySelectorAll('[data-pick]').forEach(a=>a.addEventListener('click',()=>$('rt').value=a.dataset.pick));
+document.querySelectorAll('[data-pkg]').forEach(a=>a.addEventListener('click',()=>{$('rk').value=a.dataset.pkg;$('rt').value='হোম'}));
+const covered=['মামুদপুর','রঘুনাথপুর','গিরিধারা','শান্তিধারা','তুষারধারা'];
+$('union').onchange=()=>{const v=$('village');v.length=1;if($('union').value==='কুতুবপুর')covered.forEach(n=>v.add(new Option(n)));if($('union').value)v.add(new Option('অন্য গ্রাম','other'));$('result').textContent=''};
+$('cov').onsubmit=e=>{e.preventDefault();const ok=$('union').value==='কুতুবপুর'&&covered.includes($('village').value);
+$('result').style.color=ok?'var(--green)':'var(--red)';
+$('result').textContent=en?(ok?'Zaker Net is available in your area.':'Zaker Net is not available in your area.'):(ok?'জাকের নেট বর্তমানে আপনার এলাকায় পাওয়া যাচ্ছে':'জাকের নেট বর্তমানে আপনার এলাকায় পাওয়া যাচ্ছে না')};
+$('loc').onclick=()=>{const fail=()=>$('result').textContent=en?'Location is unavailable here. Type it in.':'এখানে অবস্থান পাওয়া যাচ্ছে না। হাতে লিখে দিন।';
+if(!navigator.geolocation)return fail();navigator.geolocation.getCurrentPosition(p=>$('geo').value=p.coords.latitude.toFixed(6)+', '+p.coords.longitude.toFixed(6),fail)};
+const SB='https://bldeowwbizncznxbtksv.supabase.co/rest/v1/connection_request',KEY='sb_publishable_81Q4SrRtbxtHOiNyk-C_VA_8lxhsnxP';
+$('req').onsubmit=async e=>{e.preventDefault();const btn=e.target.querySelector('button'),out=$('wa');btn.disabled=true;
+const d={name:$('rn').value.trim(),phone:$('rp').value.trim(),conn_type:$('rt').value,package:$('rk').value||null,address:$('ra').value.trim()};
+let ok=false;try{ok=(await fetch(SB,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(d)})).ok}catch(_){}
+btn.disabled=false;
+const p=document.createElement('p');p.textContent=ok?(en?'Request received. We will call you.':'আবেদন জমা হয়েছে। আমরা আপনাকে ফোন করব।'):(en?'Could not submit. Please send it on WhatsApp.':'জমা হয়নি। অনুগ্রহ করে হোয়াটসঅ্যাপে পাঠান।');
+if(ok){e.target.reset();out.replaceChildren(p);return}
+const t=`নতুন সংযোগ (${d.conn_type})\nপ্যাকেজ: ${d.package||'-'}\nনাম: ${d.name}\nমোবাইল: ${d.phone}\nঠিকানা: ${d.address}`;
+const a=document.createElement('a');a.href='https://wa.me/8801999910214?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';a.className='btn';a.textContent=en?'Send on WhatsApp':'হোয়াটসঅ্যাপে পাঠান';out.replaceChildren(p,a)};
+const c=$('fiber'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function draw(t){const W=c.width=c.clientWidth,H=c.height=c.clientHeight;
+for(let i=0;i<7;i++){const y=H*(i+.5)/7,f=s=>y+Math.sin(s*5+i)*22;
+x.beginPath();for(let k=0;k<=40;k++)x.lineTo(W*k/40,f(k/40));x.strokeStyle='rgba(90,220,150,.16)';x.stroke();
+const s=(t/(3500+i*500)+i*.17)%1;x.beginPath();x.arc(W*s,f(s),3,0,7);x.fillStyle=i%3?'#4fe39a':'#ff6b72';x.fill()}
+if(!still)requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>
