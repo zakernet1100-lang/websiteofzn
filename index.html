@@ -88,11 +88,12 @@ header .auth{display:none}
 <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
 <nav id="menu">
 <a href="#home" data-en="Home">হোম</a>
+<a href="/packages" data-en="Packages">প্যাকেজ</a>
 <a href="#ftp" data-en="FTP Server">FTP সার্ভার</a>
-<a href="#bill" data-en="Bill Pay">বিল পে</a>
-<a href="#coverage" data-en="Coverage Area">কভারেজ এরিয়া</a>
+<a href="/bill" data-en="Bill Pay">বিল পে</a>
+<a href="/coverage" data-en="Coverage Area">কভারেজ এরিয়া</a>
 <a href="#about" data-en="About Us">আমাদের সম্পর্কে</a>
-<a href="#contact" data-en="Contact Us">যোগাযোগ</a>
+<a href="/contact" data-en="Contact Us">যোগাযোগ</a>
 </nav>
 <div class="auth"><a class="up" href="portal.html#signup">Sign Up</a><a href="portal.html">Sign In</a></div>
 </div></header>
@@ -255,8 +256,8 @@ footer ul{list-style:none;padding:0;margin:0}
 </style>
 <footer><div class="w">
 <div class="grid">
-<div><h3 data-en="Quick links">প্রয়োজনীয় লিংক</h3><ul><li><a href="#home" data-en="Home">হোম</a></li><li><a href="#coverage" data-en="Coverage">কভারেজ</a></li><li><a href="#about" data-en="About Us">আমাদের সম্পর্কে</a></li></ul></div>
-<div><h3 data-en="Support and services">সাপোর্ট ও সেবা</h3><ul><li><a href="#bill" data-en="Bill Pay">বিল পে</a></li><li><a href="https://wa.me/8801999910214" target="_blank" rel="noopener" data-en="Complaint on WhatsApp">হোয়াটসঅ্যাপে অভিযোগ</a></li><li><a href="https://fast.com/" target="_blank" rel="noopener" data-en="Speed test">স্পিড টেস্ট</a></li></ul></div>
+<div><h3 data-en="Quick links">প্রয়োজনীয় লিংক</h3><ul><li><a href="#home" data-en="Home">হোম</a></li><li><a href="/coverage" data-en="Coverage">কভারেজ</a></li><li><a href="#about" data-en="About Us">আমাদের সম্পর্কে</a></li></ul></div>
+<div><h3 data-en="Support and services">সাপোর্ট ও সেবা</h3><ul><li><a href="/bill" data-en="Bill Pay">বিল পে</a></li><li><a href="https://wa.me/8801999910214" target="_blank" rel="noopener" data-en="Complaint on WhatsApp">হোয়াটসঅ্যাপে অভিযোগ</a></li><li><a href="https://fast.com/" target="_blank" rel="noopener" data-en="Speed test">স্পিড টেস্ট</a></li></ul></div>
 <div><h3 data-en="Head office">প্রধান কার্যালয়</h3><p data-en="Zaker Villa, Hazi Miyaz Uddin Square Road, Dhaka 1421. Plus Code: MFMP+H8 Narayanganj">জাকের ভিলা, মিয়াজ উদ্দিন স্কয়ার, মামুদপুর, ফতুল্লা, নারায়ণগঞ্জ। Plus Code: MFMP+H8</p></div>
 <div><h3 data-en="Social media">সোশ্যাল মিডিয়া</h3><ul><li><a href="https://www.facebook.com/zakernetwifi2023" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.youtube.com/@zakernet8955" target="_blank" rel="noopener">YouTube</a></li></ul><h3 style="margin-top:14px" data-en="Policies and legal">নীতি ও আইনি</h3><span data-en="BTRC License">BTRC লাইসেন্স</span></div>
 </div>
@@ -269,13 +270,15 @@ const $=id=>document.getElementById(id);
 let en=false;
 const els=[...document.querySelectorAll('[data-en]')];
 els.forEach(e=>e.dataset.bn=e.textContent);
-$('lang').onclick=()=>{en=!en;els.forEach(e=>e.textContent=en?e.dataset.en:e.dataset.bn);$('lang').querySelector('.txt').textContent=en?'বাংলা':'English';document.documentElement.lang=en?'en':'bn';
+$('lang').onclick=()=>{en=!en;els.forEach(e=>e.textContent=en?e.dataset.en:e.dataset.bn);$('lang').querySelector('.txt').textContent=en?'বাংলা':'English';document.documentElement.lang=en?'en':'bn';try{localStorage.setItem('lang',en?'en':'bn')}catch(_){}
+
 document.querySelectorAll('[data-pick]').forEach(a=>a.textContent=en?'Request this':(a.dataset.pick==='এন্টারপ্রাইজ'?'কোটেশন চাই':a.dataset.pick+' সংযোগ চাই'))};
+try{if(localStorage.getItem('lang')==='en')$('lang').click()}catch(_){}
 $('tariff').onclick=()=>$('note').textContent=en?'The tariff chart PDF will be added soon.':'ট্যারিফ চার্টের PDF শিগগিরই যুক্ত হবে।';
 const pages=[...document.querySelectorAll('[data-page]')];
-function route(){const h=location.hash.slice(1),p=pages.some(x=>x.dataset.page===h)?h:'home';
+function route(){const h=location.hash.slice(1)||location.pathname.slice(1),p=pages.some(x=>x.dataset.page===h)?h:'home';
 pages.forEach(x=>x.hidden=x.dataset.page!==p);
-document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+p||a.getAttribute('href')==='/'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 $('note').textContent='';scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 const menu=open=>{$('menu').classList.toggle('open',open);$('burger').setAttribute('aria-expanded',open)};

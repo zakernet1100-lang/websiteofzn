@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://zakernet.com/</loc></url>
+<url><loc>https://zakernet.com/packages</loc></url>
+<url><loc>https://zakernet.com/coverage</loc></url>
+<url><loc>https://zakernet.com/bill</loc></url>
+<url><loc>https://zakernet.com/contact</loc></url>
 </urlset>
