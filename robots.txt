@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zakernet.com/sitemap.xml
